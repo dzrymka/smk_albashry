@@ -1,0 +1,838 @@
+:root {
+    --primary: #2FA084;
+    --secondary: #1F6F5F;
+    --white: #ffffff;
+    --dark: #1e293b;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+/* ================= NAVBAR ================= */
+:root {
+    --primary: #2FA084;
+    /* Warna biru contoh, sesuaikan dengan variabel Anda */
+}
+
+.custom-navbar {
+    background: var(--primary);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    overflow: visible;
+    animation: fadeUp 1s ease;
+}
+
+.custom-navbar .container {
+    max-width: 100%;
+
+    padding-left: 45px;
+    padding-right: 45px;
+}
+
+.navbar-brand {
+    margin-right: 60px;
+}
+
+.navbar-brand h5 {
+    font-size: 34px;
+    font-weight: 800;
+
+    margin-bottom: 4px;
+    line-height: 1;
+}
+
+.navbar-brand small {
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-weight: 600;
+}
+
+.navbar-nav {
+    margin-left: auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav-link {
+    color: white !important;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 14px 28px !important;
+    border-radius: 50px;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.navbar-collapse {
+    justify-content: flex-end;
+}
+
+.logo-sekolah {
+    width: 78px;
+    height: 78px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    display: block;
+
+    background: white;
+
+    padding: 4px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= DROPDOWN NAVBAR ================= */
+
+.dropdown-custom {
+    position: relative;
+}
+
+/* LINK PROFIL */
+
+.dropdown-toggle-custom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ICON */
+
+.dropdown-icon {
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+/* MENU */
+
+.dropdown-menu-custom {
+    position: absolute;
+
+    top: 120%;
+    left: 0;
+
+    min-width: 290px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 14px 0;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition: 0.35s ease;
+
+    z-index: 9999;
+}
+
+/* SHOW MENU */
+
+.dropdown-custom:hover .dropdown-menu-custom {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ROTATE ICON */
+
+.dropdown-custom:hover .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+/* ITEM */
+
+.dropdown-menu-custom li {
+    list-style: none;
+}
+
+/* LINK ITEM */
+
+.dropdown-menu-custom li a {
+    display: block;
+
+    padding: 16px 28px;
+
+    color: #2FA084;
+
+    text-decoration: none;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+/* HOVER */
+
+.dropdown-menu-custom li a:hover {
+    background: rgba(40, 154, 180, 0.12);
+
+    color: #2FA084;
+
+    padding-left: 38px;
+}
+
+/* MOBILE */
+
+.quotes-text {
+    font-size: 18px;
+    font-weight: 500;
+    border-left: 2px solid rgba(255, 255, 255, 0.5);
+    /* Garis pemisah kecil */
+    padding-left: 20px;
+    display: inline-block;
+}
+
+
+.search-input {
+    border-radius: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 12px 24px;
+    width: 220px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.search-input:focus {
+    background: white;
+    color: black;
+    width: 280px;
+    outline: none;
+    box-shadow: none;
+}
+
+:root {
+    --primary: #2FA084;
+    --secondary: #1F6F5F;
+    --white: #ffffff;
+    --dark: #1e293b;
+}
+
+/* ================= TOP INFO ================= */
+
+.top-info {
+    background: #eaf4fb;
+
+    padding: 18px 0;
+}
+
+/* CONTAINER */
+
+.top-info .container {
+    max-width: 100%;
+
+    padding-left: 45px;
+    padding-right: 45px;
+}
+
+/* CLOCK */
+
+.clock-section {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: #0f172a;
+}
+
+/* QUOTES */
+
+.welcome-text {
+    margin-left: auto;
+
+    max-width: 55%;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: #0284c7;
+
+    text-align: right;
+}
+
+.welcome-text marquee {
+    margin-bottom: 0;
+}
+
+/* ANIMASI QUOTES */
+
+.welcome-text {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.welcome-text::before {
+    content: "Selamat Datang di SMK AL BASHRY - PALABUHANRATU | Membangun Generasi Unggul, Kreatif, dan Siap Kerja";
+
+    display: inline-block;
+
+    padding-left: 100%;
+
+    animation: runningText 18s linear infinite;
+}
+
+@keyframes runningText {
+
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+
+}
+
+/* ================= BODY ================= */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: #f5f7fa;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.main-wrapper {
+    flex: 1;
+}
+
+/* ================= PAGE ================= */
+
+.profile-section {
+    padding: 70px 0;
+}
+
+.profile-card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.page-title {
+    font-size: 54px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.page-subtitle {
+    font-size: 20px;
+    color: #64748b;
+    margin-bottom: 40px;
+}
+
+/* ================= IMAGE ================= */
+
+.profile-image {
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.sarpras-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 45px;
+}
+
+.sarpras-table th,
+.sarpras-table td {
+    border: 1px solid #d1d5db;
+    padding: 16px 20px;
+    font-size: 16px;
+}
+
+.sarpras-table th {
+    background: #2FA084;
+    color: white;
+    font-weight: 700;
+}
+
+.sarpras-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 25px;
+}
+
+.sarpras-list {
+    margin-bottom: 45px;
+    padding-left: 20px;
+}
+
+.sarpras-list li {
+    margin-bottom: 12px;
+    font-size: 17px;
+    color: #374151;
+}
+
+.sarpras-image {
+    margin-top: 50px;
+    margin-bottom: 30px;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    position: relative;
+
+    opacity: 0.92;
+
+    filter: brightness(0.9);
+
+    transition: all 0.5s ease;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.12),
+        0 0 25px rgba(40, 154, 180, 0.12);
+}
+
+
+.sarpras-image img {
+    width: 100%;
+    display: block;
+
+    transition: all 0.5s ease;
+}
+
+
+.sarpras-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(2px);
+    transition: 0.5s ease;
+}
+
+.sarpras-image:hover {
+    opacity: 1;
+    filter: brightness(1);
+    transform: translateY(-5px);
+    box-shadow:
+        0 25px 45px rgba(0, 0, 0, 0.18),
+        0 0 35px rgba(40, 154, 180, 0.25);
+}
+
+.sarpras-image:hover::after {
+    background: rgba(255, 255, 255, 0);
+    backdrop-filter: blur(0px);
+}
+
+.sarpras-image:hover img {
+    transform: scale(1.03);
+}
+
+/* ================= LAMBANG SEKOLAH ================= */
+
+.school-logo {
+    width: 100%;
+    max-width: 520px;
+    min-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 35px;
+    transition: 0.4s ease;
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.15),
+        0 0 30px rgba(40, 154, 180, 0.15);
+
+    object-fit: contain;
+}
+
+.school-logo:hover {
+    transform: translateY(-10px) scale(1.04);
+
+    box-shadow:
+        0 30px 55px rgba(0, 0, 0, 0.22),
+        0 0 40px rgba(40, 154, 180, 0.25);
+}
+
+/* DESKRIPSI */
+
+.logo-description {
+    background: rgba(255, 255, 255, 0.75);
+
+    backdrop-filter: blur(10px);
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    margin-left: 35px;
+
+    transition: 0.4s ease;
+}
+
+.logo-description:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.12),
+        0 0 30px rgba(40, 154, 180, 0.15);
+}
+
+.logo-title {
+    font-size: 38px;
+
+    font-weight: 800;
+
+    color: var(--primary);
+
+    margin-bottom: 28px;
+}
+
+.logo-description p {
+    font-size: 19px;
+
+    line-height: 2;
+
+    color: #374151;
+
+    margin-bottom: 18px;
+
+    text-align: justify;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: var(--secondary);
+    color: white;
+    padding: 22px 0;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* Responsive: Hilangkan margin kiri pada mobile */
+@media (max-width: 991px) {
+    .nav-link {
+        margin-left: 0;
+        margin-bottom: 5px;
+        text-align: center;
+    }
+
+    .navbar-nav {
+        margin-right: 0;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    .quotes-text {
+        border-left: none;
+        padding-left: 0;
+        display: block;
+        margin-top: 15px;
+    }
+
+    .search-input {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px) {
+
+    .slider-content h1 {
+        font-size: 30px;
+    }
+
+    .slider-content p {
+        font-size: 16px;
+    }
+
+    .hero-school-slider,
+    .swiper-slide img {
+        height: 60vh;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .video-wrapper iframe {
+        height: 260px;
+    }
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px) {
+
+    .navbar-brand h5 {
+        font-size: 22px;
+    }
+
+    .nav-link {
+        font-size: 18px;
+        margin-left: 0;
+        padding: 12px 0;
+    }
+
+    .search-input {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .clock-section {
+        font-size: 16px;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .welcome-text {
+        font-size: 15px;
+        margin-left: 0;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+
+    .section-subtitle {
+        font-size: 18px;
+    }
+
+    .info-card {
+        padding: 35px;
+        min-height: auto;
+    }
+
+    .info-card h4 {
+        font-size: 28px;
+    }
+
+    .info-card p {
+        font-size: 18px;
+    }
+
+}
+
+/* ================= RESPONSIVE NEWS ================= */
+
+@media(max-width:1200px) {
+
+    .news-section .container {
+        max-width: 100%;
+    }
+
+    .news-card {
+        min-height: auto;
+    }
+
+    .news-card img {
+        height: 320px;
+    }
+
+    .news-content h5 {
+        font-size: 28px;
+    }
+
+    .news-content p {
+        font-size: 18px;
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .news-content {
+        padding: 25px;
+    }
+
+    .news-card img {
+        height: 240px;
+    }
+
+    .news-content h5 {
+        font-size: 24px;
+    }
+
+    .news-content p {
+        font-size: 16px;
+    }
+
+    @media(max-width:991px) {
+
+        .custom-navbar .container,
+        .top-info .container {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .navbar-brand h5 {
+            font-size: 24px;
+        }
+
+        .navbar-nav {
+            padding-top: 20px;
+            gap: 5px;
+        }
+
+        .logo-sekolah {
+            width: 65px;
+            height: 65px;
+        }
+
+        .nav-link {
+            text-align: center;
+        }
+
+        .search-input {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .welcome-text {
+            max-width: 100%;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .clock-section {
+            font-size: 16px;
+        }
+    }
+}
+
+@media(max-width:991px) {
+
+    .dropdown-menu-custom {
+        position: static;
+
+        opacity: 1;
+        visibility: visible;
+
+        transform: none;
+
+        box-shadow: none;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        margin-top: 10px;
+
+        border-radius: 15px;
+
+        display: none;
+    }
+
+    .dropdown-custom.active .dropdown-menu-custom {
+        display: block;
+    }
+
+    .dropdown-menu-custom li a {
+        color: white;
+        font-size: 16px;
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .main-float-btn {
+        width: 75px;
+        height: 75px;
+    }
+
+    .main-float-btn img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .float-item {
+        width: 62px;
+        height: 62px;
+    }
+
+    .wa-item img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .mail-item {
+        font-size: 28px;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px) {
+
+    .facility-gallery-section .section-title {
+        font-size: 38px;
+    }
+
+    .gallery-img {
+        height: 220px;
+    }
+
+    .facility-card img {
+        height: 220px;
+    }
+}
+
+@media(max-width:992px) {
+
+    .school-logo {
+        max-width: 340px;
+        min-width: auto;
+        padding: 25px;
+    }
+
+    .logo-description {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+
+    .logo-title {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .logo-description p {
+        font-size: 17px;
+    }
+}
