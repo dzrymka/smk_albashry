@@ -41,7 +41,7 @@
 
                     <!-- HOME -->
                     <li class="nav-item">
-                        <a class="nav-link active" href="#home">
+                        <a class="nav-link active" href="{{ route('home') }}">
                             Home
                         </a>
                     </li>
@@ -84,24 +84,98 @@
                         </ul>
                     </li>
 
-                    <!-- BERITA -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="#informasi">
-                            Jurusan
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Kurikulum
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
                         </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('jurusan') }}">
+                                    Jurusan
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('info_kurikulum') }}">
+                                    Info Kurikulum
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('kaidah_akademik') }}">
+                                    Kalender Akademik
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('program_keahlian') }}">
+                                    Program Keahlian
+                                </a>
+                            </li>
+
+                        </ul>
+
                     </li>
 
+                    <!-- BERITA -->
                     <li class="nav-item">
                         <a class="nav-link" href="#berita">
                             Berita
                         </a>
                     </li>
 
-                    <!-- GALERI -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="#galeri">
-                            Galeri
+                    <!--Menu-->
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Menu
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
                         </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('kegiatan.sekolah') }}">
+                                    Kegiatan Sekolah
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('program.sekolah') }}">
+                                    Program Sekolah
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('teaching.factory') }}">
+                                    Teaching Factory
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('program.inovasi') }}">
+                                    Program Inovasi
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('bisnis.center') }}">
+                                    Program Bisnis Center
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('pengembangan.sekolah') }}">
+                                    Pengembangan Sekolah
+                                </a>
+                            </li>
+
+                        </ul>
+
                     </li>
 
                     <!-- KONTAK -->
@@ -111,17 +185,106 @@
                         </a>
                     </li>
 
+                    <!-- KESISWAAN DROPDOWN -->
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Kesiswaan
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('prestasi.siswa') }}">
+                                    Prestasi Siswa
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('informasi.peserta') }}">
+                                    Informasi Peserta Didik
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('ekstrakurikuler') }}">
+                                    Ekstrakurikuler
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('osis') }}">
+                                    OSIS
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('beasiswa') }}">
+                                    Beasiswa
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('pemetaan.jurusan') }}">
+                                    Informasi Pemetaan Jurusan
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                    <!--HUBUNGAN INDUSTRI-->
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Hubungan Industri
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('jurusan') }}">
+                                    Bursa Kerja
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('info_kurikulum') }}">
+                                    Karir Center
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            SPMB
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('ppdb') }}">
+                                    PPDB
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
                     <!-- BUTTON LOGIN -->
                     <li class="nav-item ms-lg-3">
                         <a href="{{ route('login') }}" class="login-navbar-btn">
                             <i class="fa-solid fa-right-to-bracket"></i>
                             Login
                         </a>
-                    </li>
-
-                    <!-- SEARCH -->
-                    <li class="nav-item ms-lg-4">
-                        <input type="text" class="form-control search-input" placeholder="Search...">
                     </li>
 
                 </ul>
@@ -138,9 +301,11 @@
                 <span id="clock"></span>
             </div>
 
-            <div class="welcome-text">
-                Selamat Datang di SMK AL-BASHRY PALABUHANRATU |
-                Membangun Generasi Unggul, Kreatif, dan Siap Kerja
+            <div class="welcome-text"></div>
+
+            <!-- SEARCH -->
+            <div class="top-search-wrapper">
+                <input type="text" class="form-control search-input" placeholder="Search informasi sekolah...">
             </div>
 
         </div>
@@ -159,9 +324,15 @@
                     <div class="overlay"></div>
                 </div>
 
-                <!-- SLIDE 2 -->
+                {{-- <!-- SLIDE 2 -->
                 <div class="swiper-slide">
-                    <img src="{{ asset('image/landing_2.png') }}" alt="Landing 2">
+                    <img src="{{ asset('image/landing_2.jpeg') }}" alt="Landing 2">
+
+                    <div class="overlay"></div>
+                </div> --}}
+
+                <div class="swiper-slide">
+                    <img src="{{ asset('image/landing_3.jpeg') }}" alt="Landing 3">
 
                     <div class="overlay"></div>
                 </div>
@@ -169,56 +340,82 @@
             </div>
 
             <!-- PAGINATION -->
-            <div class="swiper-pagination"></div>
 
         </div>
+        <div class="swiper-pagination"></div>
 
     </section>
 
     <!-- ================= INFO SEKOLAH ================= -->
     <section class="school-info py-5" id="informasi">
+
         <div class="container">
 
             <div class="text-center mb-5">
-                <h2 class="section-title">Informasi Sekolah</h2>
+                <h2 class="section-title">
+                    Informasi Sekolah
+                </h2>
+
                 <p class="section-subtitle">
-                    Sekolah kejuruan modern dengan pendidikan berkualitas
+                    Sekolah kejuruan modern berbasis teknologi dan islami
                 </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-4 align-items-stretch">
 
-                <div class="col-md-4">
-                    <div class="info-card">
-                        <h4>Visi</h4>
-                        <p>
-                            Menjadi sekolah unggulan yang menghasilkan lulusan
-                            profesional dan berkarakter.
-                        </p>
-                    </div>
-                </div>
+                <div class="visi-misi-wrapper">
 
-                <div class="col-md-4">
-                    <div class="info-card">
-                        <h4>Misi</h4>
-                        <p>
-                            Mengembangkan pendidikan berbasis teknologi dan industri.
-                        </p>
-                    </div>
-                </div>
+                    <!-- VISI -->
+                    <div class="visi-box">
 
-                <div class="col-md-4">
-                    <div class="info-card">
-                        <h4>Jurusan</h4>
+                        <div class="vm-title">
+                            <i class="fa-solid fa-eye"></i>
+                            Visi
+                        </div>
+
                         <p>
-                            RPL, TKJ, Multimedia, Akuntansi dan lainnya.
+                            Menjadi SMK unggulan berbasis teknologi,
+                            berkarakter islami, kreatif, inovatif,
+                            dan siap bersaing di era digital global.
                         </p>
+
                     </div>
+
+                    <!-- MISI -->
+                    <div class="misi-box">
+
+                        <div class="vm-title orange">
+                            <i class="fa-solid fa-bullseye"></i>
+                            Misi
+                        </div>
+
+                        <div class="misi-list">
+
+                            <div class="misi-item">
+                                <span>01</span>
+                                Menyelenggarakan pendidikan berbasis teknologi informasi.
+                            </div>
+
+                            <div class="misi-item">
+                                <span>02</span>
+                                Membentuk peserta didik kreatif dan disiplin.
+                            </div>
+
+                            <div class="misi-item">
+                                <span>03</span>
+                                Mengembangkan kompetensi siswa di bidang IT.
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
 
         </div>
+
     </section>
 
     <!-- ================= BERITA ================= -->
@@ -243,7 +440,7 @@
 
                         <div class="news-card">
 
-                            <img src="{{ asset('image/kegiatan/foto-foto.jpeg') }}" alt="">
+                            <img src="{{ asset('image/kegiatan/kegiatan2.jpeg') }}" alt="">
 
                             <div class="news-content">
 
@@ -252,7 +449,7 @@
                                 </small>
 
                                 <h5>
-                                    Kegiatan Sekolah
+                                    Kegiatan Di luar Sekolah
                                 </h5>
 
                                 <p>
@@ -274,7 +471,7 @@
 
                         <div class="news-card">
 
-                            <img src="{{ asset('image/kegiatan/foto-foto.jpeg') }}" alt="">
+                            <img src="{{ asset('image/kegiatan/kegiatan_pasang_pc.jpeg') }}" alt="">
 
                             <div class="news-content">
 
@@ -283,11 +480,11 @@
                                 </small>
 
                                 <h5>
-                                    Study Tour Industri
+                                    Kegiatan Sekolah
                                 </h5>
 
                                 <p>
-                                    Kegiatan kunjungan industri siswa kelas XII.
+                                    Kegiatan belajar memasang PC
                                 </p>
 
                                 <a href="#" class="btn btn-news">
@@ -305,7 +502,7 @@
 
                         <div class="news-card">
 
-                            <img src="{{ asset('image/kegiatan/foto-foto.jpeg') }}" alt="">
+                            <img src="{{ asset('image/kegiatan/belajar_komputer.jpeg') }}" alt="">
 
                             <div class="news-content">
 
@@ -314,11 +511,11 @@
                                 </small>
 
                                 <h5>
-                                    Lomba Kompetensi
+                                    Kegiatan Sekolah
                                 </h5>
 
                                 <p>
-                                    Siswa SMK AL-BASHRY berhasil meraih juara tingkat kabupaten.
+                                    Siswa belajar mata pelajaran TIK
                                 </p>
 
                                 <a href="#" class="btn btn-news">
@@ -336,7 +533,7 @@
 
                         <div class="news-card">
 
-                            <img src="{{ asset('image/kegiatan/foto-foto.jpeg') }}" alt="">
+                            <img src="{{ asset('image/kegiatan/belajar_mengajar.jpeg') }}" alt="">
 
                             <div class="news-content">
 
@@ -345,11 +542,11 @@
                                 </small>
 
                                 <h5>
-                                    Seminar Teknologi
+                                    Kegiatan Belajar Mengajar
                                 </h5>
 
                                 <p>
-                                    Seminar teknologi digital bersama praktisi industri.
+                                    Siswa belajar seperti biasa dikelas
                                 </p>
 
                                 <a href="#" class="btn btn-news">
@@ -367,7 +564,7 @@
 
                         <div class="news-card">
 
-                            <img src="{{ asset('img/news5.jpg') }}" alt="">
+                            <img src="{{ asset('image/kegiatan/kegiatan_pramuka.jpeg') }}" alt="">
 
                             <div class="news-content">
 
@@ -400,7 +597,74 @@
                 <div class="swiper-button-prev"></div>
 
                 <!-- PAGINATION -->
-                <div class="swiper-pagination"></div>
+
+            </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+
+    </section>
+
+    <!-- ================= KETUA YAYASAN ================= -->
+    <section class="foundation-section">
+
+        <div class="container">
+
+            <div class="foundation-wrapper">
+
+                <!-- LEFT IMAGE -->
+                <div class="foundation-image-side">
+
+                    <div class="foundation-circle"></div>
+
+                    <div class="foundation-main-image">
+                        <img src="{{ asset('image/fasilitas/smk_albashry.jpeg') }}" alt="Sekolah">
+                    </div>
+
+                    <div class="foundation-small-image">
+                        <img src="{{ asset('image/guru/ketua_yayasan.jpeg') }}" alt="Ketua Yayasan">
+                    </div>
+
+                    <div class="foundation-dots"></div>
+
+                </div>
+
+                <!-- RIGHT CONTENT -->
+                <div class="foundation-content">
+
+                    <span class="foundation-label">
+                        KETUA YAYASAN
+                    </span>
+
+                    <h2>
+                        Sambutan <span>Ketua</span><br>
+                        Yayasan
+                    </h2>
+
+                    <span class="foundation-date">
+                        01 Maret 2026
+                    </span>
+
+                    <p>
+                        Assalamu’alaikum warahmatullahi wabarakatuh.
+                        Selamat datang di website resmi SMK AL-BASHRY
+                        Palabuhanratu. Semoga website ini dapat menjadi
+                        media informasi, komunikasi, dan inspirasi untuk
+                        seluruh siswa, guru, orang tua, dan masyarakat.
+                    </p>
+
+                    <div class="foundation-editor">
+                        Editorial
+                        <span>
+                            Oleh : Prof.DR Suparman Kholil,MSc
+                        </span>
+                    </div>
+
+                    <a href="#" class="foundation-btn">
+                        Selengkapnya ↗
+                    </a>
+
+                </div>
 
             </div>
 
@@ -409,8 +673,8 @@
     </section>
 
     <!-- ================= TEACHER BANNER ================= -->
-    <section class="teacher-banner-section">
 
+    <section class="teacher-banner-section">
         <div class="container">
 
             <div class="teacher-banner-box">
@@ -475,7 +739,7 @@
                         <!-- INFO -->
                         <div class="principal-info">
 
-                            <h3>Saepuloh.</h3>
+                            <h3>Budi Hartono,S.H.</h3>
                             <span>Kepala Sekolah</span>
 
                             <h4>SAMBUTAN KEPALA SEKOLAH</h4>
@@ -495,7 +759,6 @@
                     </div>
 
                 </div>
-
                 <!-- ================= SLIDER GURU ================= -->
                 <div class="teacher-slider-side">
 
@@ -507,25 +770,38 @@
                             <div class="swiper-slide">
                                 <div class="teacher-card">
 
-                                    <img src="{{ asset('image/guru/guru1.jpeg') }}" alt="">
+                                    <img src="{{ asset('image/guru/guru2.jpeg') }}" alt="">
 
                                     <div class="teacher-info">
-                                        <h5>Budi Santoso</h5>
-                                        <p>Guru RPL</p>
+                                        <h5>Indri Sri Sundari,S.Si.,</h5>
+                                        <p>Guru Matematika</p>
                                     </div>
 
                                 </div>
                             </div>
 
+                            <!-- Guru psikolog -->
+                            <div class="swiper-slide">
+                                <div class="teacher-card">
+
+                                    <img src="{{ asset('image/guru/syane_dwi.jpeg') }}" alt="">
+
+                                    <div class="teacher-info">
+                                        <h5>Dra.Hj.Syane Dwi Riyanti,M.Psi.,</h5>
+                                        <p>Psikolog</p>
+                                    </div>
+
+                                </div>
+                            </div>
                             <!-- Guru 2 -->
                             <div class="swiper-slide">
                                 <div class="teacher-card">
 
-                                    <img src="{{ asset('image/guru/guru2.jpeg') }}" alt="">
+                                    <img src="{{ asset('image/guru/guru1.jpeg') }}" alt="">
 
                                     <div class="teacher-info">
-                                        <h5>Siti Rahma</h5>
-                                        <p>Guru TKJ</p>
+                                        <h5>D.Suhaeri,S.PdI,M.Pd.,</h5>
+                                        <p>Guru PKN</p>
                                     </div>
 
                                 </div>
@@ -538,8 +814,8 @@
                                     <img src="{{ asset('image/guru/guru3.jpeg') }}" alt="">
 
                                     <div class="teacher-info">
-                                        <h5>Andi Saputra</h5>
-                                        <p>Guru Multimedia</p>
+                                        <h5>Fika Tanduwinata</h5>
+                                        <p>Tata Usaha</p>
                                     </div>
 
                                 </div>
@@ -552,47 +828,99 @@
                                     <img src="{{ asset('image/guru/guru4.jpeg') }}" alt="">
 
                                     <div class="teacher-info">
-                                        <h5>Suhendi Hedi</h5>
-                                        <p>Guru Informasi</p>
+                                        <h5>Sunengsih,S.Pd,M.M.,</h5>
+                                        <p>Wakil Kurikulum</p>
                                     </div>
 
                                 </div>
                             </div>
-                            <!-- Guru 4 -->
+                            <!-- Guru 5 -->
                             <div class="swiper-slide">
                                 <div class="teacher-card">
 
                                     <img src="{{ asset('image/guru/guru5.jpeg') }}" alt="">
 
                                     <div class="teacher-info">
-                                        <h5>Suhendi Hedi</h5>
-                                        <p>Guru Informasi</p>
+                                        <h5>Neno Rogayah,S.IP.,</h5>
+                                        <p>Bendahara</p>
                                     </div>
 
                                 </div>
                             </div>
-                            <!-- Guru 4 -->
+                            <!-- Guru 6 -->
                             <div class="swiper-slide">
                                 <div class="teacher-card">
 
-                                    <img src="{{ asset('image/guru/guru2.jpeg') }}" alt="">
+                                    <img src="{{ asset('image/guru/guru6.jpeg') }}" alt="">
 
                                     <div class="teacher-info">
-                                        <h5>Suhendi Hedi</h5>
-                                        <p>Guru Informasi</p>
+                                        <h5>Irmawan,S.Pd,S.H.,</h5>
+                                        <p>Kepala Jurusan</p>
                                     </div>
 
                                 </div>
                             </div>
-                            <!-- Guru 4 -->
+                            <!-- Guru 7 -->
                             <div class="swiper-slide">
                                 <div class="teacher-card">
 
-                                    <img src="{{ asset('image/guru/guru1.jpeg') }}" alt="">
+                                    <img src="{{ asset('image/guru/guru7.jpeg') }}" alt="">
 
                                     <div class="teacher-info">
-                                        <h5>Suhendi Hedi</h5>
-                                        <p>Guru Informasi</p>
+                                        <h5>Siti jamilah S.pd.,</h5>
+                                        <p>Guru bahasa inggris</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!-- Guru 8 -->
+                            <div class="swiper-slide">
+                                <div class="teacher-card">
+
+                                    <img src="{{ asset('image/guru/guru8.jpeg') }}" alt="">
+
+                                    <div class="teacher-info">
+                                        <h5>Slamet Wiradi</h5>
+                                        <p>Ketua Kebersihan</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!-- Guru 9 -->
+                            <div class="swiper-slide">
+                                <div class="teacher-card">
+
+                                    <img src="{{ asset('image/guru/guru9.jpeg') }}" alt="">
+
+                                    <div class="teacher-info">
+                                        <h5>Zenal Arifin S.pd.,</h5>
+                                        <p>Waka kesiswaan</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!-- Guru 10 -->
+                            <div class="swiper-slide">
+                                <div class="teacher-card">
+
+                                    <img src="{{ asset('image/guru/guru10.jpeg') }}" alt="">
+
+                                    <div class="teacher-info">
+                                        <h5>Ai Siti Kjoiriyah S.pd.,</h5>
+                                        <p>Guru PAI</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!-- Guru 11 -->
+                            <div class="swiper-slide">
+                                <div class="teacher-card">
+
+                                    <img src="{{ asset('image/guru/operator_1.jpeg') }}" alt="">
+
+                                    <div class="teacher-info">
+                                        <h5>Wildan Nurmansyah S.pd.,</h5>
+                                        <p>Operator</p>
                                     </div>
 
                                 </div>
@@ -758,77 +1086,6 @@
 
     </section>
 
-    <!-- ================= FASILITAS & GALERI ================= -->
-    <section class="facility-gallery-section py-5" id="galeri">
-        <div class="container">
-
-            <div class="row g-5">
-
-                <!-- ================= FASILITAS ================= -->
-                <div class="col-lg-6">
-
-                    <div class="text-center mb-5">
-                        <h2 class="section-title">Fasilitas Sekolah</h2>
-                    </div>
-
-                    <div class="row g-4">
-
-                        <div class="col-md-6">
-                            <div class="facility-card">
-                                <img src="{{ asset('image/fasilitas/lab_komputer.jpeg') }}" alt="">
-                                <h5>Lab Komputer</h5>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="facility-card">
-                                <img src="{{ asset('image/fasilitas/perpustakaan.jpeg') }}" alt="">
-                                <h5>Perpustakaan</h5>
-                            </div>
-                        </div>
-
-                        <div class="col-md-12">
-                            <div class="facility-card">
-                                <img src="{{ asset('image/fasilitas/lapangan_olahraga.jpeg') }}" alt="">
-                                <h5>Lapangan Olahraga</h5>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- ================= GALERI ================= -->
-                <div class="col-lg-6">
-
-                    <div class="text-center mb-5">
-                        <h2 class="section-title">Galeri Kegiatan</h2>
-                    </div>
-
-                    <div class="row g-3">
-
-                        <div class="col-6">
-                            <img src="{{ asset('image/kegiatan/foto-foto.jpeg') }}" class="gallery-img">
-                        </div>
-
-                        <div class="col-6">
-                            <img src="{{ asset('image/kegiatan/belajar_kimia.jpeg') }}" class="gallery-img">
-                        </div>
-
-                        <div class="col-6">
-                            <img src="{{ asset('image/kegiatan/belajar_diperpustakaan.jpeg') }}" class="gallery-img">
-                        </div>
-
-                        <div class="col-6">
-                            <img src="{{ asset('image/kegiatan/kelulusan_sekolah.jpeg') }}" class="gallery-img">
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
     <!-- ================= PRESTASI ================= -->
     <section class="prestasi-section">
         <div class="container">
@@ -916,33 +1173,96 @@
         </div>
     </section>
 
-    <!-- ================= LOKASI ================= -->
+    <!-- ================= LOCATION & CONTACT ================= -->
     <section class="school-location-contact py-5" id="kontak">
 
         <div class="container">
 
-            <div class="row g-5">
+            <div class="section-header text-center mb-5">
 
-                <div class="col-lg-6">
-                    <h3>Lokasi Sekolah</h3>
+                <span class="section-badge">
+                    Hubungi Kami
+                </span>
 
-                    <p>
-                        Jl. Contoh Alamat SMK AL-BASHRY Palabuhanratu
-                    </p>
+                <h2>
+                    Lokasi & Kontak Sekolah
+                </h2>
 
-                    <iframe src="https://www.google.com/maps/embed?" width="100%" height="300" style="border:0;"
-                        allowfullscreen="" loading="lazy">
-                    </iframe>
+                <p>
+                    Informasi alamat, lokasi sekolah, dan kontak resmi
+                    SMK AL-BASHRY PALABUHANRATU.
+                </p>
+
+            </div>
+
+            <div class="row align-items-center g-5">
+
+                <!-- GOOGLE MAP -->
+                <div class="col-lg-8">
+
+                    <div class="map-card">
+
+                        <iframe src="https://www.google.com/maps?q=SMK+AL-BASHRY+PALABUHANRATU&output=embed"
+                            width="100%" height="520" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+                    </div>
+
                 </div>
 
-                <div class="col-lg-6">
-                    <h3>Kontak Sekolah</h3>
+                <!-- CONTACT -->
+                <div class="col-lg-4">
 
-                    <ul class="contact-list">
-                        <li>Email : info@smkal-bashry.sch.id</li>
-                        <li>Telepon : 0812-3456-7890</li>
-                        <li>WhatsApp : 0812-3456-7890</li>
-                    </ul>
+                    <div class="contact-card">
+
+                        <h3>
+                            Kontak Sekolah
+                        </h3>
+
+                        <p class="contact-description">
+                            Hubungi kami untuk informasi sekolah,
+                            pendaftaran, dan layanan lainnya.
+                        </p>
+
+                        <ul class="contact-list">
+
+                            <li>
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <span>
+                                    Palabuhanratu, Sukabumi
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-envelope"></i>
+
+                                <span>
+                                    info@smkal-bashry.sch.id
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-phone"></i>
+
+                                <span>
+                                    0851-2636-1248
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fa-brands fa-whatsapp"></i>
+
+                                <span>
+                                    0851-2636-1248
+                                </span>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -952,7 +1272,6 @@
     </section>
 
     <!-- ================= FLOATING MENU ================= -->
-
     <div class="floating-menu">
 
         <!-- BUBBLE TEXT -->
@@ -969,7 +1288,7 @@
         </button>
 
         <!-- ITEM WHATSAPP -->
-        <a href="https://wa.me/6281234567890" target="_blank" class="float-item wa-item">
+        <a href="https://wa.me/6285126361248" target="_blank" class="float-item wa-item">
 
             <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="">
 
@@ -993,11 +1312,9 @@
         </div>
     </footer>
 
-    <!-- Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Swiper -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
     <script>
         const sections = document.querySelectorAll("section");
         const navLinks = document.querySelectorAll(".nav-link");
@@ -1027,6 +1344,14 @@
 
             });
 
+        });
+
+
+        const toggleBtn = document.getElementById('toggleFloat');
+        const floatingMenu = document.querySelector('.floating-menu');
+
+        toggleBtn.addEventListener('click', () => {
+            floatingMenu.classList.toggle('active');
         });
     </script>
     <script>
@@ -1063,32 +1388,41 @@
         setInterval(updateClock, 1000);
         updateClock();
 
+
         // HERO SLIDER
-        const swiper = new Swiper('.hero-school-slider', {
+        const heroSwiper = new Swiper('.hero-school-slider', {
 
             loop: true,
 
+            speed: 1200,
+
             autoplay: {
                 delay: 4000,
+                disableOnInteraction: false,
             },
 
             pagination: {
-                el: '.swiper-pagination',
+                el: '.hero-school-slider .swiper-pagination',
                 clickable: true,
             },
 
         });
 
         // NEWS SLIDER
-        new Swiper('.news-slider', {
+        const newsSwiper = new Swiper('.news-slider', {
 
             loop: true,
 
-            spaceBetween: 30,
+            speed: 1000,
+
+            grabCursor: true,
 
             autoplay: {
-                delay: 3500,
+                delay: 3000,
+                disableOnInteraction: false,
             },
+
+            spaceBetween: 30,
 
             pagination: {
                 el: '.news-slider .swiper-pagination',
@@ -1119,17 +1453,49 @@
         });
 
         // TEACHER SLIDER
-        new Swiper('.teacher-slider', {
+        const teacherSwiper = new Swiper('.teacher-slider', {
 
             loop: true,
+            loopedSlides: 7,
+            watchSlidesProgress: true,
+
+            speed: 1200,
+
+            grabCursor: true,
+
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+
+            spaceBetween: 15,
+
+            slidesPerView: 'auto',
 
             centeredSlides: false,
 
-            spaceBetween: 10,
+        });
+
+        // BLOG SLIDER
+        const blogSwiper = new Swiper('.blog-slider', {
+
+            loop: true,
+            loopedSlides: 6,
+            watchSlidesProgress: true,
+
+            speed: 1000,
+
+            grabCursor: true,
 
             autoplay: {
                 delay: 3500,
+                disableOnInteraction: false,
             },
+
+            spaceBetween: 18,
+
+            slidesPerView: 1.3,
 
             breakpoints: {
 
@@ -1138,52 +1504,17 @@
                 },
 
                 768: {
-                    slidesPerView: 2
+                    slidesPerView: 1.1
                 },
 
                 1200: {
-                    slidesPerView: 3
+                    slidesPerView: 1.5
                 }
 
             }
 
         });
 
-
-        // BLOG SLIDER
-        new Swiper('.blog-slider', {
-
-            loop: true,
-
-            spaceBetween: 30,
-
-            autoplay: {
-                delay: 4000,
-            },
-
-            breakpoints: {
-
-                0: {
-                    slidesPerView: 1
-                },
-
-                1200: {
-                    slidesPerView: 1.4
-                }
-
-            }
-
-        });
-
-
-        const toggleBtn = document.getElementById('toggleFloat');
-        const floatingMenu = document.querySelector('.floating-menu');
-
-        toggleBtn.addEventListener('click', () => {
-            floatingMenu.classList.toggle('active');
-        });
-    </script>
-    <script>
         let lastScroll = 0;
 
         const navbar = document.querySelector('.custom-navbar');

@@ -21,11 +21,14 @@
 
         <div class="nav-left">
 
-            <img src="{{ asset('image/contohlogo.png') }}" class="logo">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="{{ asset('image/contohlogo.png') }}" alt="Logo SMK AL-BASHRY" class="logo-sekolah">
+            </a>
 
             <div class="menu">
 
-                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <a href="{{ route('admin.dashboard') }}"
+                    class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
 
                     Beranda
                 </a>
@@ -48,6 +51,12 @@
                     <a href="{{ route('permission') }}" class="{{ request()->routeIs('permission') ? 'active' : '' }}">
 
                         Permission
+                    </a>
+
+                    <a href="{{ route('manajemen.akun') }}"
+                        class="{{ request()->routeIs('manajemen.akun') ? 'active' : '' }}">
+
+                        Manajemen Akun
                     </a>
 
                     <a href="{{ route('data.siswa') }}"
@@ -90,15 +99,19 @@
 
                 </div>
 
-                <a href="{{ route('data.diri') }}">
-                    <i class="fa-regular fa-user"></i>
-                    Data Diri
-                </a>
+                @if (Auth::user()->role == 'calon_siswa')
+                    <a href="{{ route('data.diri') }}">
+                        <i class="fa-regular fa-user"></i>
+                        Data Diri
+                    </a>
+                @endif
 
-                <a href="{{ route('pengaturan') }}">
-                    <i class="fa-solid fa-gear"></i>
-                    Pengaturan Akun
-                </a>
+                @if (Auth::user()->role == 'calon_siswa')
+                    <a href="{{ route('pengaturan') }}">
+                        <i class="fa-solid fa-gear"></i>
+                        Pengaturan Akun
+                    </a>
+                @endif
 
                 <form action="{{ route('logout') }}" method="POST">
 
@@ -120,10 +133,6 @@
     </nav>
 
     <section class="hero">
-
-        <div class="overlay"></div>
-
-        <img src="{{ asset('image/bg-dashboard.jpg') }}" class="hero-bg">
 
         <div class="hero-content">
 

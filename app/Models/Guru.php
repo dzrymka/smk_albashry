@@ -6,5 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class Guru extends Model
 {
-    //
+    protected $fillable = [
+
+        'user_id',
+        'nama',
+        'nip',
+        'email',
+        'phone',
+        'mapel',
+        'photo',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

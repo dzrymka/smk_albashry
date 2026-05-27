@@ -10,71 +10,102 @@ body {
     background: #f5f7fa;
 }
 
-/* ================= NAVBAR ================= */
 :root {
     --primary: #2FA084;
     /* Warna biru contoh, sesuaikan dengan variabel Anda */
 }
 
 .custom-navbar {
-    background: var(--primary);
-    padding: 12px 0;
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 999;
+    left: 0;
+    width: 100%;
+    padding: 10px 0;
+    background: #2FA084;
+    z-index: 9999;
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        backdrop-filter 0.4s ease;
     overflow: visible;
-    animation: fadeUp 1s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* SAAT SCROLL */
+.custom-navbar.scrolled {
+    background: rgba(0, 0, 0, 0.325);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* HIDE NAVBAR */
+.custom-navbar.hide-navbar {
+    transform: translateY(-100%);
 }
 
 .custom-navbar .container {
     max-width: 100%;
+    padding-left: 28px;
+    padding-right: 28px;
+}
 
-    padding-left: 45px;
-    padding-right: 45px;
+/* ================= LOGO ================= */
+.logo-sekolah {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    background: white;
+    padding: 4px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
 .navbar-brand {
-    margin-right: 60px;
+    margin-right: 28px;
 }
 
 .navbar-brand h5 {
-    font-size: 34px;
+    font-size: 30px;
     font-weight: 800;
-
     margin-bottom: 4px;
     line-height: 1;
 }
 
 .navbar-brand small {
-    font-size: 15px;
-
+    font-size: 13px;
     letter-spacing: 2px;
-
     text-transform: uppercase;
-
     font-weight: 600;
 }
 
+/* ================= MENU ================= */
 .navbar-nav {
     margin-left: auto;
-    gap: 12px;
+    gap: 2px;
     align-items: center;
 }
 
-.nav-link {
-    color: white !important;
-    font-size: 21px;
+.nav-link,
+.dropdown-toggle-custom {
+    color: rgb(255, 255, 255) !important;
+    font-size: 17px;
     font-weight: 700;
-    padding: 14px 28px !important;
+    padding: 12px 14px !important;
     border-radius: 50px;
     transition: 0.3s;
     white-space: nowrap;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .nav-link:hover,
-.nav-link.active {
-    background: rgba(255, 255, 255, 0.22);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+.nav-link.active,
+.dropdown-toggle-custom:hover {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
 }
 
@@ -82,21 +113,27 @@ body {
     justify-content: flex-end;
 }
 
-.logo-sekolah {
-    width: 78px;
-    height: 78px;
+/* ================= LOGIN BUTTON ================= */
+.login-navbar-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #2FA084;
+    color: white;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all .3s ease;
+    border: 2px solid transparent;
+}
 
-    object-fit: cover;
-
-    border-radius: 50%;
-
-    display: block;
-
+.login-navbar-btn:hover {
     background: white;
-
-    padding: 4px;
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    color: #2FA084;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
 }
 
 /* ================= DROPDOWN NAVBAR ================= */
@@ -189,9 +226,7 @@ body {
 
 .dropdown-menu-custom li a:hover {
     background: rgba(40, 154, 180, 0.12);
-
     color: #2FA084;
-
     padding-left: 38px;
 }
 
@@ -206,17 +241,36 @@ body {
     display: inline-block;
 }
 
+.top-search-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    left: -25px;
+    margin-left: auto;
+    right: -8px;
+}
 
 .search-input {
+    width: 260px;
+    height: 44px;
+
     border-radius: 50px;
-    border: 2px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    outline: none;
+
+    padding: 0 20px;
+
+    font-size: 15px;
+
+    background: rgba(255, 255, 255, 0.18);
     color: white;
-    padding: 12px 24px;
-    width: 220px;
-    font-size: 18px;
-    transition: 0.3s;
+
+    backdrop-filter: blur(8px);
+
+    transition: 0.3s ease;
 }
+
 
 .search-input::placeholder {
     color: rgba(255, 255, 255, 0.8);
@@ -225,59 +279,70 @@ body {
 .search-input:focus {
     background: white;
     color: black;
-    width: 280px;
-    outline: none;
-    box-shadow: none;
-}
-
-:root {
-    --primary: #2FA084;
-    --secondary: #1F6F5F;
-    --white: #ffffff;
-    --dark: #1e293b;
+    width: 290px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
 }
 
 /* ================= TOP INFO ================= */
-
 .top-info {
-    background: #eaf4fb;
+    margin-top: 100px;
+    width: 100%;
+    background: rgba(47, 160, 132, 0.92);
+    /* warna #2FA084 */
+    backdrop-filter: blur(10px);
+    padding: 12px 0;
 
-    padding: 18px 0;
+    position: relative;
+    z-index: 10;
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease;
 }
-
-/* CONTAINER */
 
 .top-info .container {
     max-width: 100%;
 
     padding-left: 45px;
-    padding-right: 45px;
+    padding-right: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    margin-top: -3px;
 }
 
-/* CLOCK */
+.top-info.hide-top-info {
+    transform: translateY(-140%);
+    opacity: 0;
+}
 
 .clock-section {
     font-size: 20px;
-
     font-weight: 700;
-
-    color: #0f172a;
+    color: #ffffff;
 }
 
 /* QUOTES */
 
 .welcome-text {
-    margin-left: auto;
+    flex: 1;
 
-    max-width: 55%;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
 
-    font-size: 20px;
+    color: #ffffff;
 
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 600;
 
-    color: #0284c7;
+    margin-left: 25px;
 
-    text-align: right;
+    margin-right: 12px;
+    /* jarak ke search */
 }
 
 .welcome-text marquee {
@@ -297,13 +362,12 @@ body {
 
     display: inline-block;
 
-    padding-left: 100%;
+    padding-left: 8%;
 
     animation: runningText 18s linear infinite;
 }
 
 @keyframes runningText {
-
     0% {
         transform: translateX(0%);
     }
@@ -312,6 +376,13 @@ body {
         transform: translateX(-100%);
     }
 
+}
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
 }
 
 /* ================= BODY ================= */
@@ -532,6 +603,500 @@ body {
     margin-bottom: 18px;
 
     text-align: justify;
+}
+
+/* ================= FASILITAS & GALERI ================= */
+
+.facility-gallery-section {
+    background: #f8fafc;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+/* CARD FASILITAS */
+
+.facility-card {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transition: 0.4s ease;
+    animation: fadeLeft 1.1s ease;
+    height: 100%;
+}
+
+.facility-card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.facility-card h5 {
+    padding: 22px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* GALERI */
+
+.gallery-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: 0.4s ease;
+    cursor: pointer;
+    animation: fadeRight 1.1s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-img:hover {
+    transform: scale(1.04);
+}
+
+/* ================= PPDB ================= */
+
+.ppdb-image img {
+    border-radius: 24px;
+    object-fit: cover;
+}
+
+.ppdb-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background: #2FA084;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.ppdb-btn:hover {
+    background: #25856d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.ppdb-whatsapp {
+    background: #f8f8f8;
+    padding: 40px;
+    border-radius: 24px;
+    margin-top: 20px;
+}
+
+.ppdb-whatsapp p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+.ppdb-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.ppdb-wa-btn:hover {
+    background: #1ebe5d;
+    color: white;
+    transform: translateY(-4px);
+}
+
+.jurusan-modern-card {
+    background: linear-gradient(135deg, #2FA084, #43d39e);
+
+    border-radius: 28px;
+
+    padding: 50px 35px;
+
+    text-align: center;
+
+    color: white;
+
+    height: 100%;
+
+    transition: 0.4s ease;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.jurusan-modern-card:hover {
+    transform: translateY(-12px) scale(1.03);
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+.jurusan-icon {
+    width: 100px;
+    height: 100px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: auto auto 30px;
+
+    font-size: 42px;
+}
+
+.jurusan-modern-card h3 {
+    font-size: 36px;
+    font-weight: 800;
+
+    margin-bottom: 20px;
+}
+
+.jurusan-modern-card p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* ================= ORGANIZATION ================= */
+
+.organization-hero {
+    position: relative;
+    padding: 90px 0;
+    background:
+        linear-gradient(rgba(8, 25, 48, 0.88),
+            rgba(8, 25, 48, 0.88)),
+        url('../image/fasilitas/smk_albashry.jpeg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.organization-hero::before {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(13, 110, 253, 0.15);
+    border-radius: 50%;
+    top: -120px;
+    right: -100px;
+    filter: blur(30px);
+}
+
+.organization-hero::after {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    bottom: -80px;
+    left: -80px;
+    filter: blur(25px);
+}
+
+.organization-heading {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.organization-heading h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-top: 20px;
+    line-height: 1.2;
+}
+
+.organization-heading p {
+    max-width: 700px;
+    margin: auto;
+    margin-top: 18px;
+    opacity: .9;
+    font-size: 16px;
+}
+
+.teacher-badge {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 10px 24px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ================= SECTION ================= */
+
+.organization-section {
+    padding: 80px 0;
+    background: #f4f7fb;
+    position: relative;
+    overflow: hidden;
+}
+
+.organization-section::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(13, 110, 253, 0.05);
+    border-radius: 50%;
+    top: -150px;
+    left: -120px;
+}
+
+.organization-section::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(13, 110, 253, 0.04);
+    border-radius: 50%;
+    bottom: -120px;
+    right: -120px;
+}
+
+.teacher-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+/* ================= CENTER ================= */
+
+.teacher-center {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+/* ================= LINE ================= */
+
+.teacher-line {
+    width: 4px;
+    height: 60px;
+    background: linear-gradient(to bottom, #0d6efd, #6ea8fe);
+    margin: auto;
+    border-radius: 50px;
+}
+
+/* ================= WAKA GRID ================= */
+
+.waka-grid {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+/* ================= CARD ================= */
+
+.teacher-card {
+    position: relative;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: .4s;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+.teacher-card::before {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(13, 110, 253, 0.07);
+    border-radius: 50%;
+    top: -40px;
+    right: -40px;
+}
+
+.teacher-card::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: rgba(13, 110, 253, 0.05);
+    border-radius: 50%;
+    bottom: -20px;
+    left: -20px;
+}
+
+.teacher-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(13, 110, 253, 0.15);
+}
+
+/* ================= CARD SIZE ================= */
+
+.top-card {
+    width: 250px;
+}
+
+.principal-card {
+    width: 230px;
+}
+
+.waka-grid .teacher-card {
+    width: 210px;
+}
+
+/* ================= IMAGE ================= */
+
+.teacher-image {
+    height: 210px;
+    overflow: hidden;
+    position: relative;
+}
+
+.teacher-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: .5s;
+}
+
+.teacher-card:hover img {
+    transform: scale(1.06);
+}
+
+/* ================= CONTENT ================= */
+
+.teacher-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    text-align: center;
+}
+
+.teacher-position {
+    display: inline-block;
+    padding: 7px 16px;
+    background: #eaf2ff;
+    color: #0d6efd;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.teacher-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #0d1b2a;
+}
+
+/* ================= TITLE ================= */
+
+.section-teacher-title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 45px 0 35px;
+    color: #0d1b2a;
+    position: relative;
+}
+
+.section-teacher-title::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background: #0d6efd;
+    display: block;
+    margin: 14px auto 0;
+    border-radius: 50px;
+}
+
+/* ================= TEACHER GRID ================= */
+
+.teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 24px;
+}
+
+/* ================= MINI TEACHER CARD ================= */
+
+.mini-teacher-card {
+    background: white;
+    border-radius: 24px;
+    padding: 22px 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: .4s;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.mini-teacher-card::before {
+    content: '';
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: rgba(13, 110, 253, 0.05);
+    border-radius: 50%;
+    top: -35px;
+    right: -35px;
+}
+
+.mini-teacher-card::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: rgba(13, 110, 253, 0.04);
+    border-radius: 50%;
+    bottom: -20px;
+    left: -20px;
+}
+
+.mini-teacher-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 35px rgba(13, 110, 253, 0.15);
+}
+
+.mini-teacher-card img {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 4px solid #edf4ff;
+    margin-bottom: 16px;
+    transition: .4s;
+}
+
+.mini-teacher-card:hover img {
+    transform: scale(1.08);
+}
+
+.mini-teacher-card h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0d1b2a;
+    margin-bottom: 8px;
+}
+
+.mini-teacher-card span {
+    color: #6c757d;
+    font-size: 13px;
 }
 
 /* ================= FOOTER ================= */
@@ -834,5 +1399,92 @@ body {
 
     .logo-description p {
         font-size: 17px;
+    }
+}
+
+@media(max-width:768px) {
+
+    .organization-heading h1 {
+        font-size: 36px;
+    }
+
+    .organization-heading p {
+        font-size: 14px;
+    }
+
+    .org-image {
+        height: 200px;
+    }
+
+    .waka-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .teacher-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .section-org-title {
+        font-size: 26px;
+    }
+
+    .mini-org-card {
+        padding: 18px 12px;
+    }
+
+    .mini-org-card img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .mini-org-card h5 {
+        font-size: 14px;
+    }
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px) {
+
+    .organization-heading h1 {
+        font-size: 36px;
+    }
+
+    .organization-heading p {
+        font-size: 14px;
+    }
+
+    .teacher-image {
+        height: 200px;
+    }
+
+    .waka-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .teacher-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .section-teacher-title {
+        font-size: 26px;
+    }
+
+    .mini-teacher-card {
+        padding: 18px 12px;
+    }
+
+    .mini-teacher-card img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .mini-teacher-card h5 {
+        font-size: 14px;
     }
 }

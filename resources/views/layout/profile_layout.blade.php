@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>@yield('title')</title>
-
-    <!-- BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/profil_layout.css') }}">
@@ -20,7 +22,6 @@
     <!-- ================= NAVBAR ================= -->
     <nav class="navbar navbar-expand-lg navbar-dark custom-navbar shadow-sm">
         <div class="container">
-            <!-- Logo Sekolah -->
             <a class="navbar-brand d-flex align-items-center" href="#">
                 <img src="{{ asset('image/contohlogo.png') }}" alt="Logo SMK AL-BASHRY" class="logo-sekolah">
                 <div class="ms-3">
@@ -41,7 +42,7 @@
 
                     <!-- HOME -->
                     <li class="nav-item">
-                        <a class="nav-link" href="/">
+                        <a class="nav-link " href="{{ route('home') }}">
                             Home
                         </a>
                     </li>
@@ -49,7 +50,7 @@
                     <!-- PROFIL DROPDOWN -->
                     <li class="nav-item dropdown-custom">
 
-                        <a class="nav-link dropdown-toggle-custom" href="#">
+                        <a class="nav-link active dropdown-toggle-custom" href="#">
                             Profil
                             <i class="bi bi-chevron-down dropdown-icon"></i>
                         </a>
@@ -84,37 +85,204 @@
                         </ul>
                     </li>
 
-                    <!-- JURUSAN -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            Jurusan
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Kurikulum
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
                         </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('jurusan') }}">
+                                    Jurusan
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('info_kurikulum') }}">
+                                    Info Kurikulum
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('kaidah_akademik') }}">
+                                    Kalender Akademik
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('program_keahlian') }}">
+                                    Program Keahlian
+                                </a>
+                            </li>
+
+                        </ul>
+
                     </li>
 
                     <!-- BERITA -->
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="{{ route('home') }}#berita">
                             Berita
                         </a>
                     </li>
 
-                    <!-- GALERI -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            Galeri
+                    <!--Menu-->
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Menu
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
                         </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('kegiatan.sekolah') }}">
+                                    Kegiatan Sekolah
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('program.sekolah') }}">
+                                    Program Sekolah
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('teaching.factory') }}">
+                                    Teaching Factory
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('program.inovasi') }}">
+                                    Program Inovasi
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('bisnis.center') }}">
+                                    Program Bisnis Center
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('pengembangan.sekolah') }}">
+                                    Pengembangan Sekolah
+                                </a>
+                            </li>
+
+                        </ul>
+
                     </li>
 
                     <!-- KONTAK -->
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="{{ route('home') }}#kontak">
                             Kontak
                         </a>
                     </li>
 
-                    <!-- SEARCH -->
-                    <li class="nav-item ms-lg-4">
-                        <input type="text" class="form-control search-input" placeholder="Search...">
+                    <!-- KESISWAAN DROPDOWN -->
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Kesiswaan
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="#forum-sekolah">
+                                    Prestasi Siswa
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#osis">
+                                    Informasi Peserta Didik
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#osis">
+                                    Ekstrakurikuler
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#osis">
+                                    Osis
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#osis">
+                                    Beasiswa
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#osis">
+                                    Informasi Pemetaan Jurusan
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                    <!--HUBUNGAN INDUSTRI-->
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            Hubungan Industri
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('jurusan') }}">
+                                    Bursa Kerja
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('info_kurikulum') }}">
+                                    Karir Center
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+
+                    <li class="nav-item dropdown-custom">
+
+                        <a class="nav-link dropdown-toggle-custom" href="#">
+                            SPMB
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu-custom">
+
+                            <li>
+                                <a href="{{ route('ppdb') }}">
+                                    PPDB
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                    <!-- BUTTON LOGIN -->
+                    <li class="nav-item ms-lg-3">
+                        <a href="{{ route('login') }}" class="login-navbar-btn">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login
+                        </a>
                     </li>
 
                 </ul>
@@ -122,6 +290,7 @@
             </div>
         </div>
     </nav>
+
     <!-- ================= TOP INFO ================= -->
     <section class="top-info">
         <div class="container d-flex flex-wrap justify-content-between align-items-center">
@@ -130,43 +299,22 @@
                 <span id="clock"></span>
             </div>
 
-            <div class="welcome-text">
-                Selamat Datang di SMK AL-BASHRY PALABUHANRATU |
-                Membangun Generasi Unggul, Kreatif, dan Siap Kerja
+            <div class="welcome-text"></div>
+
+            <!-- SEARCH -->
+            <div class="top-search-wrapper">
+                <input type="text" class="form-control search-input" placeholder="Search informasi sekolah...">
             </div>
 
         </div>
     </section>
+
     <!-- ================= CONTENT ================= -->
-
-    <div class="main-wrapper">
-
-        <section class="profile-section">
-
-            <div class="container">
-
-                <div class="profile-card">
-
-                    <h1 class="page-title">
-                        @yield('header')
-                    </h1>
-
-                    <p class="page-subtitle">
-                        @yield('subtitle')
-                    </p>
-
-                    @yield('content')
-
-                </div>
-
-            </div>
-
-        </section>
-
+    <div class="container py-5">
+        @yield('content')
     </div>
 
     <!-- ================= FOOTER ================= -->
-
     <footer class="footer">
         © 2026 SMK AL BASHRY
     </footer>
